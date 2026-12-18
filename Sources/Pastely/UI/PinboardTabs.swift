@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The bar's top row of tabs: Clipboard, then pinboards, pinboard folders,
-/// CleanShot and Finder folders in the order they were dragged into.
+/// CleanShot, Whispy and Finder folders in the order they were dragged into.
 struct PinboardTabs: View {
     @Bindable private var store = ClipboardStore.shared
     /// The tab something is being dragged over, highlighted as a drop target.
@@ -73,6 +73,12 @@ struct PinboardTabs: View {
                 store.source = tab; store.selectFirst()
             }
             .help("Your CleanShot X capture history")
+        case .whispy:
+            TabPill(title: "Whispy", icon: "waveform", selected: highlighted, dropTarget: dropping) {
+                WhispyLibrary.shared.refresh()
+                store.source = tab; store.selectFirst()
+            }
+            .help("Your Whispy dictation history")
         case .folder(let path):
             TabPill(title: FolderLibrary.title(for: path),
                     icon: path == Settings.downloadsPath ? "arrow.down.circle" : "folder.badge.gearshape",
@@ -128,7 +134,7 @@ struct PinboardTabs: View {
                 if store.source == tab { store.source = .history; store.selectFirst() }
                 FolderLibrary.shared.remove(path)
             }
-        case .cleanShot:
+        case .cleanShot, .whispy:
             moveItems(tab)
         case .history:
             EmptyView()

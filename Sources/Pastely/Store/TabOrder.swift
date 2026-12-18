@@ -1,7 +1,7 @@
 import Foundation
 
-/// The order of the bar's tabs after Clipboard: pinboards, CleanShot and
-/// folders mixed however they were dragged. Stored as keys, so a tab that
+/// The order of the bar's tabs after Clipboard: pinboards, CleanShot, Whispy
+/// and folders mixed however they were dragged. Stored as keys, so a tab that
 /// comes back (CleanShot reinstalled, a folder re-added) finds its place.
 enum TabOrder {
     static func key(_ source: BarSource) -> String? {
@@ -9,6 +9,7 @@ enum TabOrder {
         case .history: nil
         case .pinboard(let id): "board:\(id.uuidString)"
         case .cleanShot: "cleanshot"
+        case .whispy: "whispy"
         case .folder(let path): "folder:\(path)"
         case .group(let id): "group:\(id.uuidString)"
         }

@@ -626,6 +626,9 @@ private struct AppearanceSettings: View {
                 SettingsToggle(title: "Show CleanShot X history as a pinboard",
                                detail: "Your captures appear in their own tab, newest first.",
                                isOn: $settings.showCleanShotHistory)
+                SettingsToggle(title: "Show Whispy dictations as a pinboard",
+                               detail: "Your latest speech-to-text entries appear in their own tab, newest first.",
+                               isOn: $settings.showWhispyHistory)
                 #endif
             }
         }

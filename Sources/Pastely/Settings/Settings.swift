@@ -339,6 +339,7 @@ final class Settings {
         static let barEdge = "barEdge"
         static let linkPreviews = "linkPreviews"
         static let showCleanShotHistory = "showCleanShotHistory"
+        static let showWhispyHistory = "showWhispyHistory"
         static let hideWhileScreenSharing = "hideWhileScreenSharing"
         static let pasteStackShortcut = "pasteStackShortcut"
         static let pinnedFolders = "pinnedFolders"
@@ -590,6 +591,10 @@ final class Settings {
         didSet { guard isLoaded else { return }; d.set(showCleanShotHistory, forKey: Keys.showCleanShotHistory) }
     }
 
+    var showWhispyHistory: Bool {
+        didSet { guard isLoaded else { return }; d.set(showWhispyHistory, forKey: Keys.showWhispyHistory) }
+    }
+
     /// Keeps the bar out of screen sharing, recordings and screenshots.
     var hideWhileScreenSharing: Bool {
         didSet { guard isLoaded else { return }; d.set(hideWhileScreenSharing, forKey: Keys.hideWhileScreenSharing) }
@@ -750,6 +755,7 @@ final class Settings {
             Keys.barEdge: BarEdge.bottom.rawValue,
             Keys.linkPreviews: true,
             Keys.showCleanShotHistory: true,
+            Keys.showWhispyHistory: true,
             Keys.hideWhileScreenSharing: false,
             Keys.pasteStackShortcut: true,
             Keys.pinnedFolders: [Settings.downloadsPath],
@@ -809,6 +815,7 @@ final class Settings {
         barEdge = BarEdge(rawValue: d.integer(forKey: Keys.barEdge)) ?? .bottom
         linkPreviews = d.bool(forKey: Keys.linkPreviews)
         showCleanShotHistory = d.bool(forKey: Keys.showCleanShotHistory)
+        showWhispyHistory = d.bool(forKey: Keys.showWhispyHistory)
         hideWhileScreenSharing = d.bool(forKey: Keys.hideWhileScreenSharing)
         pasteStackShortcut = d.bool(forKey: Keys.pasteStackShortcut)
         pinnedFolders = d.stringArray(forKey: Keys.pinnedFolders) ?? []

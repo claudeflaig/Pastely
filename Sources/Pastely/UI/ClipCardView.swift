@@ -776,8 +776,8 @@ struct ClipCardView: View {
         } label: {
             Label(deleteMenuTitle, systemImage: "trash")
         }
-        // CleanShot's captures are deleted in CleanShot.
-        .disabled(store.source == .cleanShot)
+        // CleanShot's captures and Whispy's dictations are deleted there.
+        .disabled(store.source == .cleanShot || store.source == .whispy)
     }
 
     private var deleteMenuTitle: String {

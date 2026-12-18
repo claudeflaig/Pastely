@@ -390,6 +390,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let reopen = Settings.shared.tabMemory.remembers(after: elapsed) ? lastBarClose.source : .history
         store.source = isAvailable(reopen) ? reopen : .history
         CleanShotLibrary.shared.refresh()
+        WhispyLibrary.shared.refresh()
         FolderLibrary.shared.refreshAll()
         ImageTextIndex.index(store.history + store.pinboards.flatMap(\.items) + CleanShotLibrary.shared.items)
         store.prepareForBarPresentation()
@@ -412,6 +413,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         case .history: true
         case .pinboard(let id): store.pinboards.contains { $0.id == id }
         case .cleanShot: CleanShotLibrary.shared.isAvailable
+        case .whispy: WhispyLibrary.shared.isAvailable
         case .folder(let path): FolderLibrary.shared.folders.contains(path)
         case .group(let id): store.groups.contains { $0.id == id }
         }

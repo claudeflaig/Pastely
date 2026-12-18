@@ -10,6 +10,8 @@ enum BarSource: Hashable {
     case pinboard(UUID)
     /// CleanShot X's capture history: read-only, owned by CleanShot.
     case cleanShot
+    /// Whispy's dictation history: read-only, owned by Whispy.
+    case whispy
     /// A folder's contents, such as Downloads, newest first: read-only.
     case folder(String)
     /// All pinboards in a pinboard folder together.
@@ -155,6 +157,8 @@ final class ClipboardStore {
             pinboards.first(where: { $0.id == id })?.items ?? []
         case .cleanShot:
             CleanShotLibrary.shared.items
+        case .whispy:
+            WhispyLibrary.shared.items
         case .folder(let path):
             FolderLibrary.shared.items(in: path)
         case .group(let id):
@@ -324,8 +328,9 @@ final class ClipboardStore {
                 pinboards[i].items.removeAll { ids.contains($0.id) }
             }
             placements = found
-        case .cleanShot, .folder:
-            // Captures and folder files are owned by CleanShot and Finder.
+        case .cleanShot, .whispy, .folder:
+            // Captures, dictations and folder files are owned by CleanShot,
+            // Whispy and Finder.
             return
         }
         if permanently || Settings.shared.deletePermanently {
@@ -388,7 +393,7 @@ final class ClipboardStore {
                     continue
                 }
                 if restore(placement, into: &pinboards[i].items) { restored.append(placement.item.id) }
-            case .cleanShot, .folder, .group:
+            case .cleanShot, .whispy, .folder, .group:
                 continue
             }
         }
@@ -463,12 +468,13 @@ final class ClipboardStore {
     }
 
     /// The tabs after Clipboard, in the order they were dragged into:
-    /// pinboards outside folders, pinboard folders, CleanShot and folders
-    /// from Finder. Tab and the arrow keys follow it too.
+    /// pinboards outside folders, pinboard folders, CleanShot, Whispy's
+    /// dictations and folders from Finder. Tab and the arrow keys follow it too.
     var barTabs: [BarSource] {
         let sources: [BarSource] = pinboards.filter { group(of: $0) == nil }.map { .pinboard($0.id) }
             + groups.map { .group($0.id) }
             + (CleanShotLibrary.shared.isAvailable ? [.cleanShot] : [])
+            + (WhispyLibrary.shared.isAvailable ? [.whispy] : [])
             + FolderLibrary.shared.folders.map { .folder($0) }
         return TabOrder.sorted(sources, by: Settings.shared.tabOrder)
     }
